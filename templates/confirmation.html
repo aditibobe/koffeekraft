@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed! - Koffeekraft</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="{{ url_for('index') }}" class="brand">Koffeekraft</a>
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}#menu">Menu</a>
+            <a href="{{ url_for('index') }}#gallery">Gallery</a>
+            <a href="{{ url_for('index') }}#locate">Locate Us</a>
+        </nav>
+    </div>
+</header>
+
+<section class="confirmation-section">
+    <div class="confirmation-container">
+        <!-- This heading dynamically changes based on the data received -->
+        <h2>
+            {% if order.items_json %}
+                Order Placed Successfully! 🎉
+            {% else %}
+                Reservation Confirmed! 🥂
+            {% endif %}
+        </h2>
+        <p>
+            Thank you for placing your request, {{ order.full_name }}. Your details have been confirmed and saved to our system.
+        </p>
+
+        <div class="status-box">
+            <!-- Display Order Details -->
+            {% if order.items_json %}
+                <h3>Order Summary</h3>
+                <p><strong>Confirmation ID:</strong> #KK{{ order.id }}</p>
+                <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Items Ordered:</strong></p>
+                <ul>
+                    <!-- This loops through the saved, comma-separated list of items -->
+                    {% for item in order.items_json.split(', ') %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% if order.notes %}
+                    <p><strong>Special Notes:</strong> {{ order.notes }}</p>
+                {% endif %}
+            <!-- Display Reservation Details -->
+            {% else %}
+                <h3>Reservation Details</h3>
+                <p><strong>Confirmation ID:</strong> #RES{{ order.id }}</p>
+                <p><strong>Date:</strong> {{ order.date }}</p>
+                <p><strong>Time:</strong> {{ order.time }}</p>
+                <p><strong>Guests:</strong> {{ order.guests }}</p>
+                <p>We look forward to seeing you!</p>
+            {% endif %}
+        </div>
+
+        <div class="action-links">
+            <a href="{{ url_for('index') }}" class="btn primary">Back to Home</a>
+            <a href="{{ url_for('index') }}#menu" class="btn secondary">View Menu</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>KoffeeKraft</h3>
+            <p>Your daily dose of coffee and happiness ☕</p>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>Email: info@koffeekraft.com</p>
+            <p>Phone: +91 91754 95282</p>
+        </div>
+    </div>
+    <p class="footer-bottom">© 2025 KoffeeKraft. All Rights Reserved.</p>
+</footer>
+
+
+</body>
+</html>
